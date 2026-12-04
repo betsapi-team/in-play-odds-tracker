@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>In-Play Odds Tracker - BetsAPI</title>
+  <meta name="description" content="A demo tool that tracks in-play betting odds movements for live soccer matches using the BetsAPI live odds API.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>In-Play Odds Tracker</h1>
+    <p class="subtitle">Live odds movements via <a href="https://betsapi.com" target="_blank" rel="noopener">BetsAPI</a></p>
+
+    <!-- Token form: visitors paste their OWN token, stored only in their browser -->
+    <div id="token-form" class="token-form" style="display:none">
+      <input type="text" id="token-input" placeholder="Paste your BetsAPI token here" autocomplete="off">
+      <button id="token-save" type="button">Save</button>
+      <span class="token-hint">Get a token at <a href="https://betsapi.com" target="_blank" rel="noopener">betsapi.com</a> - it is stored only in your browser</span>
+    </div>
+
+    <div class="toolbar">
+      <select id="event-select" aria-label="Select live event">
+        <option value="">Select a live event...</option>
+      </select>
+      <button id="track-btn" type="button">Start tracking</button>
+      <button id="export-btn" type="button" disabled>Export CSV</button>
+      <button id="change-token" type="button" style="display:none">Change token</button>
+    </div>
+    <div class="status-row">
+      <span id="status" class="status">Paste your token above to load live events</span>
+      <span id="last-update" class="last-update"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="current-odds">
+      <h2>Latest odds</h2>
+      <div class="odds-cards" id="current-odds">
+        <div class="odd-card"><span class="odd-label">Home</span><span class="odd-value" id="odd-home">-</span></div>
+        <div class="odd-card"><span class="odd-label">Draw</span><span class="odd-value" id="odd-draw">-</span></div>
+        <div class="odd-card"><span class="odd-label">Away</span><span class="odd-value" id="odd-away">-</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Odds history</h2>
+      <table class="history-table">
+        <thead>
+          <tr><th>Time</th><th>Home</th><th>Draw</th><th>Away</th><th>Change</th></tr>
+        </thead>
+        <tbody id="history-body">
+          <tr><td colspan="5" class="empty">Paste your token above, pick a live event and press Start tracking.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Demo project for the BetsAPI sports data API. Odds may be delayed and are for demonstration only.</p>
+    <p class="disclaimer">For educational purposes only. Sports betting may be restricted in your jurisdiction.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
