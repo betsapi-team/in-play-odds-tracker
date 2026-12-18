@@ -89,6 +89,7 @@ async function loadEvents() {
       return String(ev.time_status) === "1";
     });
 
+    var selectedEventId = eventSelect.value;
     eventSelect.innerHTML = '<option value="">Select a live event...</option>';
     events.forEach(function (ev) {
       var opt = document.createElement("option");
@@ -96,7 +97,10 @@ async function loadEvents() {
       opt.textContent = (ev.home && ev.home.name || "Home") + " vs " + (ev.away && ev.away.name || "Away");
       eventSelect.appendChild(opt);
     });
-    setStatus("ok", events.length + " live events loaded");
+    if (selectedEventId && events.some(function (ev) { return String(ev.id) === selectedEventId; })) {
+      eventSelect.value = selectedEventId;
+    }
+    if (!tracking) setStatus("ok", events.length + " live events loaded");
   } catch (err) {
     setStatus("error", "Could not load events: " + err.message);
   }
