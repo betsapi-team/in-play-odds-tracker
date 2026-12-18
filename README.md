@@ -56,12 +56,12 @@ The demo uses two BetsAPI endpoints.
 
 The application requests available in-play football events using:
 
-`GET https://api.b365api.com/v1/events/inplay`
+`GET https://api.b365api.com/v3/events/inplay`
 
 Example request:
 
 ```text
-https://api.b365api.com/v1/events/inplay?token=YOUR_TOKEN&sport_id=1
+https://api.b365api.com/v3/events/inplay?token=YOUR_TOKEN&sport_id=1
 ```
 
 The example uses `sport_id=1` for soccer.
