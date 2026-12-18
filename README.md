@@ -193,7 +193,11 @@ This project is an educational example. Production applications should implement
 
 - [BetsAPI Website](https://betsapi.com/)
 - [BetsAPI API Documentation](https://betsapi.com/docs/)
+- [In-Play Events API Documentation](https://betsapi.com/docs/events/inplay.html)
+- [In-Play Events JSON Response Sample](https://betsapi.com/docs/samples/inplay.json)
 - [Event Odds API Documentation](https://betsapi.com/docs/events/odds.html)
+- [Event Odds JSON Response Sample](https://betsapi.com/docs/samples/event_odds.json)
+- [Sports Data API Integration Guide](https://betsapi.com/kb/api-integration-technical-guides/integrate-sports-data-api)
 - [BetsAPI Pricing and Packages](https://betsapi.com/mm/pricing)
 - [Live Scoreboard Demo](https://github.com/betsapi-team/live-scoreboard-demo)
 
