@@ -4,15 +4,15 @@
 // own BetsAPI token into the page; it is saved only in the
 // visitor's browser (localStorage).
 //
-// Both endpoints verified against the real API on 2026-10-25:
-//   GET https://api.b365api.com/v1/events/inplay?token=TOKEN&sport_id=1
+// Event and odds endpoint versions checked against the official BetsAPI documentation:
+//   GET https://api.b365api.com/v3/events/inplay?token=TOKEN&sport_id=1
 //   GET https://api.b365api.com/v2/event/odds?token=TOKEN&event_id=ID
 //   (1X2 odds live in results.odds["1_1"][0]: home_od/draw_od/away_od)
 // ---------------------------------------------------------------
 
 const CONFIG = {
   API_BASE: "https://api.b365api.com",
-  EVENTS_ENDPOINT: "/v1/events/inplay",
+  EVENTS_ENDPOINT: "/v3/events/inplay",
   ODDS_ENDPOINT: "/v2/event/odds",
   SPORT_ID: "1",
   REFRESH_MS: 5000,
@@ -86,9 +86,10 @@ async function loadEvents() {
     if (data.success !== 1) throw new Error("API returned success=" + data.success);
 
     const events = (data.results || []).filter(function (ev) {
-      return String(ev.time_status) === "1" && ev.ss;
+      return String(ev.time_status) === "1";
     });
 
+    var selectedEventId = eventSelect.value;
     eventSelect.innerHTML = '<option value="">Select a live event...</option>';
     events.forEach(function (ev) {
       var opt = document.createElement("option");
@@ -96,7 +97,10 @@ async function loadEvents() {
       opt.textContent = (ev.home && ev.home.name || "Home") + " vs " + (ev.away && ev.away.name || "Away");
       eventSelect.appendChild(opt);
     });
-    setStatus("ok", events.length + " live events loaded");
+    if (selectedEventId && events.some(function (ev) { return String(ev.id) === selectedEventId; })) {
+      eventSelect.value = selectedEventId;
+    }
+    if (!tracking) setStatus("ok", events.length + " live events loaded");
   } catch (err) {
     setStatus("error", "Could not load events: " + err.message);
   }
@@ -163,6 +167,7 @@ function render(latest) {
     "<td>" + changeLabel(latest, prev) + "</td>";
   if (historyBody.querySelector(".empty")) historyBody.innerHTML = "";
   historyBody.insertBefore(tr, historyBody.firstChild);
+  if (historyBody.children.length > CONFIG.MAX_HISTORY_ROWS) historyBody.removeChild(historyBody.lastElementChild);
   prevOdds = latest;
   exportBtn.disabled = history.length === 0;
 }
@@ -181,13 +186,15 @@ function fmt(v) { return v == null ? "-" : v.toFixed(2); }
 function changeLabel(cur, prev) {
   if (!prev) return '<span class="change-same">-</span>';
   var dHome = cur.home - prev.home;
-  var dAway = cur.away - prev.away;
-  var moved = Math.abs(dHome) + Math.abs(dAway);
+  var dDraw = cur.draw == null || prev.draw == null ? 0 : cur.draw - prev.draw;
+  var dAway = cur.away == null || prev.away == null ? 0 : cur.away - prev.away;
+  var moved = Math.abs(dHome) + Math.abs(dDraw) + Math.abs(dAway);
   if (moved === 0) return '<span class="change-same">no change</span>';
   var parts = [];
   if (dHome !== 0) parts.push("H " + (dHome > 0 ? "+" : "") + dHome.toFixed(2));
+  if (dDraw !== 0) parts.push("D " + (dDraw > 0 ? "+" : "") + dDraw.toFixed(2));
   if (dAway !== 0) parts.push("A " + (dAway > 0 ? "+" : "") + dAway.toFixed(2));
-  var cls = (dHome + dAway) > 0 ? "change-up" : "change-down";
+  var cls = (dHome + dDraw + dAway) > 0 ? "change-up" : "change-down";
   return '<span class="' + cls + '">' + parts.join(", ") + "</span>";
 }
 

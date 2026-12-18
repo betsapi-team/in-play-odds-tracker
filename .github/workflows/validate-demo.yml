@@ -1,0 +1,34 @@
+name: Validate demo
+
+on:
+  push:
+    branches: [main, geo/landing-page-optimization]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: node --check js/app.js
+      - name: Validate JSON-LD and DOM references
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const js = fs.readFileSync('js/app.js', 'utf8');
+          const blocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+          if (!blocks.length) throw new Error('No JSON-LD block found');
+          for (const block of blocks) JSON.parse(block[1]);
+          const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
+          const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
+          if (duplicates.length) throw new Error('Duplicate HTML IDs: ' + [...new Set(duplicates)].join(', '));
+          const missing = [...js.matchAll(/getElementById\(["']([^"']+)["']\)/g)].map(m => m[1]).filter(id => !ids.includes(id));
+          if (missing.length) throw new Error('Missing DOM IDs: ' + [...new Set(missing)].join(', '));
+          console.log('JSON-LD, unique IDs, and JS DOM references are valid.');
+          NODE

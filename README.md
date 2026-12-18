@@ -56,12 +56,12 @@ The demo uses two BetsAPI endpoints.
 
 The application requests available in-play football events using:
 
-`GET https://api.b365api.com/v1/events/inplay`
+`GET https://api.b365api.com/v3/events/inplay`
 
 Example request:
 
 ```text
-https://api.b365api.com/v1/events/inplay?token=YOUR_TOKEN&sport_id=1
+https://api.b365api.com/v3/events/inplay?token=YOUR_TOKEN&sport_id=1
 ```
 
 The example uses `sport_id=1` for soccer.
@@ -86,7 +86,7 @@ The demo reads the 1X2 market from the returned odds structure and displays the 
 
 The soccer 1X2 market key used by this example is `1_1`.
 
-The application currently reads the first available record in that market. It does not provide a bookmaker selector or compare all available bookmaker sources.
+The request omits the optional `source` parameter, which BetsAPI documents as defaulting to bet365. The application reads the first returned record in the 1X2 market; it does not provide a bookmaker selector or compare bookmaker sources.
 
 For more information about supported sources, market identifiers, optional parameters, and response fields, consult the official Event Odds documentation.
 
@@ -193,7 +193,11 @@ This project is an educational example. Production applications should implement
 
 - [BetsAPI Website](https://betsapi.com/)
 - [BetsAPI API Documentation](https://betsapi.com/docs/)
+- [In-Play Events API Documentation](https://betsapi.com/docs/events/inplay.html)
+- [In-Play Events JSON Response Sample](https://betsapi.com/docs/samples/inplay.json)
 - [Event Odds API Documentation](https://betsapi.com/docs/events/odds.html)
+- [Event Odds JSON Response Sample](https://betsapi.com/docs/samples/event_odds.json)
+- [Sports Data API Integration Guide](https://betsapi.com/kb/api-integration-technical-guides/integrate-sports-data-api)
 - [BetsAPI Pricing and Packages](https://betsapi.com/mm/pricing)
 - [Live Scoreboard Demo](https://github.com/betsapi-team/live-scoreboard-demo)
 
